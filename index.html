@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie & Series Gallery</title>
+
+    <style>
+        /* ======================
+           Global Styles
+        ====================== */
+        :root {
+            --bg-main: #0f1115;
+            --bg-card: #1a1d23;
+            --bg-card-hover: #222633;
+            --text-main: #e6e6e6;
+            --text-muted: #9aa0a6;
+            --accent: #4da3ff;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* ======================
+           Page Layout
+        ====================== */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* ======================
+           Grid Gallery
+        ====================== */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        /* ======================
+           Card
+        ====================== */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            background-color: var(--bg-card-hover);
+        }
+
+        /* Poster */
+        .poster {
+            height: 340px;
+            background: linear-gradient(135deg, #2b2f3a, #151820);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* Card Content */
+        .card-content {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-content h2 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .year {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .synopsis {
+            font-size: 0.9rem;
+            color: #d0d0d0;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        /* Trailer Button */
+        .trailer-link {
+            text-decoration: none;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            background-color: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .trailer-link:hover {
+            background-color: var(--accent);
+            color: #000;
+        }
+
+        /* ======================
+           Responsive Tweaks
+        ====================== */
+        @media (max-width: 480px) {
+            .poster {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="page-title">
+            <h1>🎬 Movie & Series Gallery</h1>
+            <p>مجموعة مختارة من أفضل الأفلام والمسلسلات</p>
+        </div>
+
+        <div class="gallery">
+
+            <!-- The Green Mile -->
+            <div class="card">
+                <div class="poster">POSTER</div>
+                <div class="card-content">
+                    <h2>The Green Mile</h2>
+                    <div class="year">1999</div>
+                    <p class="synopsis">
+                        حارس سجن يكتشف قوى خارقة لدى سجين محكوم بالإعدام، لتبدأ رحلة إنسانية مؤثرة
+                        عن الرحمة، الظلم، والمعجزات.
+                    </p>
+                    <a href="#" class="trailer-link">شاهد التريلر على YouTube</a>
+                </div>
+            </div>
+
+            <!-- Man on Fire -->
+            <div class="card">
+                <div class="poster">POSTER</div>
+                <div class="card-content">
+                    <h2>Man on Fire</h2>
+                    <div class="year">2004</div>
+                    <p class="synopsis">
+                        حارس سابق يتحول إلى آلة انتقام بلا رحمة بعد اختطاف الطفلة التي كلف بحمايتها
+                        في مدينة قاسية.
+                    </p>
+                    <a href="#" class="trailer-link">شاهد التريلر على YouTube</a>
+                </div>
+            </div>
+
+            <!-- The Equalizer -->
+            <div class="card">
+                <div class="poster">POSTER</div>
+                <div class="card-content">
+                    <h2>The Equalizer</h2>
+                    <div class="year">2014</div>
+                    <p class="synopsis">
+                        رجل غامض يعيش حياة هادئة، لكنه يعود لاستخدام مهاراته القاتلة
+                        لتحقيق العدالة لمن لا صوت لهم.
+                    </p>
+                    <a href="#" class="trailer-link">شاهد التريلر على YouTube</a>
+                </div>
+            </div>
+
+            <!-- The Next Three Days -->
+            <div class="card">
+                <div class="poster">POSTER</div>
+                <div class="card-content">
+                    <h2>The Next Three Days</h2>
+                    <div class="year">2010</div>
+                    <p class="synopsis">
+                        زوج بريء يحاول تنفيذ خطة جريئة ومستحيلة لإنقاذ زوجته
+                        من السجن بعد اتهامها بجريمة قتل.
+                    </p>
+                    <a href="#" class="trailer-link">شاهد التريلر على YouTube</a>
+                </div>
+            </div>
+
+            <!-- Catch Me If You Can -->
+            <div class="card">
+                <div class="poster">POSTER</div>
+                <div class="card-content">
+                    <h2>Catch Me If You Can</h2>
+                    <div class="year">2002</div>
+                    <p class="synopsis">
+                        قصة حقيقية عن شاب عبقري يتقن التزوير وينتحل شخصيات متعددة،
+                        بينما يطارده عميل FBI بلا كلل.
+                    </p>
+                    <a href="#" class="trailer-link">شاهد التريلر على YouTube</a>
+                </div>
+            </div>
+
+            <!-- Insidious -->
+            <div class="card">
+                <div class="poster">POSTER</div>
+                <div class="card-content">
+                    <h2>Insidious</h2>
+                    <div class="year">2010</div>
+                    <p class="synopsis">
+                        عائلة تواجه قوى شريرة مرعبة بعد دخول ابنهم في غيبوبة،
+                        ليُكشف عالم مظلم خلف الواقع.
+                    </p>
+                    <a href="#" class="trailer-link">شاهد التريلر على YouTube</a>
+                </div>
+            </div>
+
+            <!-- Sinister -->
+            <div class="card">
+                <div class="poster">POSTER</div>
+                <div class="card-content">
+                    <h2>Sinister</h2>
+                    <div class="year">2012</div>
+                    <p class="synopsis">
+                        كاتب جرائم حقيقية يكتشف تسجيلات مرعبة تقوده
+                        إلى سلسلة جرائم غامضة وكيان شرير.
+                    </p>
+                    <a href="#" class="trailer-link">شاهد التريلر على YouTube</a>
+                </div>
+            </div>
+
+            <!-- Dexter -->
+            <div class="card">
+                <div class="poster">POSTER</div>
+                <div class="card-content">
+                    <h2>Dexter</h2>
+                    <div class="year">2006 • مسلسل</div>
+                    <p class="synopsis">
+                        محلل دم يعمل مع الشرطة نهاراً، وقاتل متسلسل ليلاً،
+                        يستهدف فقط المجرمين الذين أفلتوا من العدالة.
+                    </p>
+                    <a href="#" class="trailer-link">شاهد التريلر على YouTube</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
