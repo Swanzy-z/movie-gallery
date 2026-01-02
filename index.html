@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
     <title>Movie & Series Gallery</title>
 
     <style>
@@ -30,6 +31,7 @@
             background-color: var(--bg-main);
             color: var(--text-main);
             line-height: 1.6;
+            direction: rtl;
         }
 
         /* ======================
@@ -43,7 +45,7 @@
 
         .page-title {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 50px;
         }
 
         .page-title h1 {
@@ -57,12 +59,40 @@
         }
 
         /* ======================
+           Section Headers
+        ====================== */
+        .section-header {
+            margin: 60px 0 30px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+            position: relative;
+            padding-right: 15px;
+        }
+
+        .section-header h2::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 10%;
+            height: 80%;
+            width: 5px;
+            background-color: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* ======================
            Grid Gallery
         ====================== */
         .gallery {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 30px;
         }
 
         /* ======================
@@ -75,75 +105,100 @@
             display: flex;
             flex-direction: column;
             transition: transform 0.3s ease, background-color 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            height: 100%;
         }
 
         .card:hover {
-            transform: translateY(-6px);
+            transform: translateY(-8px);
             background-color: var(--bg-card-hover);
         }
 
-        /* Poster */
+        /* Poster Image Styling */
         .poster {
-            height: 340px;
-            background: linear-gradient(135deg, #2b2f3a, #151820);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            letter-spacing: 1px;
+            width: 100%;
+            aspect-ratio: 2/3;
+            background-color: #151820;
+            position: relative;
+        }
+
+        .poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            opacity: 0; /* Hidden initially until loaded */
+            transition: opacity 0.5s ease;
+        }
+
+        .poster img.loaded {
+            opacity: 1;
         }
 
         /* Card Content */
         .card-content {
-            padding: 18px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
         }
 
         .card-content h2 {
-            font-size: 1.1rem;
-            margin-bottom: 4px;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
         }
 
         .year {
             font-size: 0.85rem;
             color: var(--text-muted);
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .synopsis {
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: #d0d0d0;
-            margin-bottom: 16px;
+            margin-bottom: 20px;
             flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         /* Trailer Button */
         .trailer-link {
             text-decoration: none;
             text-align: center;
-            padding: 10px;
+            padding: 12px;
             border-radius: 8px;
-            background-color: transparent;
+            background-color: rgba(77, 163, 255, 0.1);
             border: 1px solid var(--accent);
             color: var(--accent);
             font-size: 0.9rem;
-            transition: background-color 0.3s ease, color 0.3s ease;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: auto;
         }
 
         .trailer-link:hover {
             background-color: var(--accent);
-            color: #000;
+            color: #0f1115;
+            border-color: var(--accent);
         }
 
         /* ======================
            Responsive Tweaks
         ====================== */
         @media (max-width: 480px) {
-            .poster {
-                height: 280px;
+            .section-header h2 {
+                font-size: 1.5rem;
             }
         }
     </style>
@@ -157,11 +212,23 @@
             <p>مجموعة مختارة من أفضل الأفلام والمسلسلات</p>
         </div>
 
+        <!-- MOVIES SECTION -->
+        <div class="section-header">
+            <h2>الأفلام (Movies)</h2>
+        </div>
+
         <div class="gallery">
 
             <!-- The Green Mile -->
             <div class="card">
-                <div class="poster">POSTER</div>
+                <div class="poster">
+                    <img 
+                        src="https://image.tmdb.org/t/p/w500/velWPhVMQeQKcxggNEU8YmIo52R.jpg" 
+                        data-backup="https://upload.wikimedia.org/wikipedia/en/c/ce/Green_mile.jpg"
+                        alt="The Green Mile Poster" 
+                        onload="this.classList.add('loaded')"
+                        onerror="handleImageError(this)">
+                </div>
                 <div class="card-content">
                     <h2>The Green Mile</h2>
                     <div class="year">1999</div>
@@ -169,13 +236,22 @@
                         حارس سجن يكتشف قوى خارقة لدى سجين محكوم بالإعدام، لتبدأ رحلة إنسانية مؤثرة
                         عن الرحمة، الظلم، والمعجزات.
                     </p>
-                    <a href="#" class="trailer-link">شاهد التريلر على YouTube</a>
+                    <a href="https://www.youtube.com/watch?v=Ki4haFrqSrw" target="_blank" class="trailer-link">
+                        <span>▶</span> شاهد التريلر
+                    </a>
                 </div>
             </div>
 
             <!-- Man on Fire -->
             <div class="card">
-                <div class="poster">POSTER</div>
+                <div class="poster">
+                    <img 
+                        src="https://upload.wikimedia.org/wikipedia/en/e/e8/Man_on_fireposter.jpg" 
+                        data-backup="https://image.tmdb.org/t/p/w500/1U1sRBAePrYvVwW7y992N9Fz9K5.jpg"
+                        alt="Man on Fire Poster" 
+                        onload="this.classList.add('loaded')"
+                        onerror="handleImageError(this)">
+                </div>
                 <div class="card-content">
                     <h2>Man on Fire</h2>
                     <div class="year">2004</div>
@@ -183,13 +259,22 @@
                         حارس سابق يتحول إلى آلة انتقام بلا رحمة بعد اختطاف الطفلة التي كلف بحمايتها
                         في مدينة قاسية.
                     </p>
-                    <a href="#" class="trailer-link">شاهد التريلر على YouTube</a>
+                    <a href="https://www.youtube.com/watch?v=eDDh50B6kA4" target="_blank" class="trailer-link">
+                        <span>▶</span> شاهد التريلر
+                    </a>
                 </div>
             </div>
 
             <!-- The Equalizer -->
             <div class="card">
-                <div class="poster">POSTER</div>
+                <div class="poster">
+                    <img 
+                        src="https://image.tmdb.org/t/p/w500/9u4y929Pn9z724el15BcdFnXC.jpg" 
+                        data-backup="https://upload.wikimedia.org/wikipedia/en/b/b3/The_Equalizer_poster.jpg"
+                        alt="The Equalizer Poster" 
+                        onload="this.classList.add('loaded')"
+                        onerror="handleImageError(this)">
+                </div>
                 <div class="card-content">
                     <h2>The Equalizer</h2>
                     <div class="year">2014</div>
@@ -197,13 +282,22 @@
                         رجل غامض يعيش حياة هادئة، لكنه يعود لاستخدام مهاراته القاتلة
                         لتحقيق العدالة لمن لا صوت لهم.
                     </p>
-                    <a href="#" class="trailer-link">شاهد التريلر على YouTube</a>
+                    <a href="https://www.youtube.com/watch?v=VjctHUEmutw" target="_blank" class="trailer-link">
+                        <span>▶</span> شاهد التريلر
+                    </a>
                 </div>
             </div>
 
             <!-- The Next Three Days -->
             <div class="card">
-                <div class="poster">POSTER</div>
+                <div class="poster">
+                    <img 
+                        src="https://image.tmdb.org/t/p/w500/lz0rZ8VdGfQ5A7sW7Qz6A6W7.jpg" 
+                        data-backup="https://upload.wikimedia.org/wikipedia/en/d/d3/Next_three_days_poster.jpg"
+                        alt="The Next Three Days Poster" 
+                        onload="this.classList.add('loaded')"
+                        onerror="handleImageError(this)">
+                </div>
                 <div class="card-content">
                     <h2>The Next Three Days</h2>
                     <div class="year">2010</div>
@@ -211,13 +305,22 @@
                         زوج بريء يحاول تنفيذ خطة جريئة ومستحيلة لإنقاذ زوجته
                         من السجن بعد اتهامها بجريمة قتل.
                     </p>
-                    <a href="#" class="trailer-link">شاهد التريلر على YouTube</a>
+                    <a href="https://www.youtube.com/watch?v=p4z8XM6oTm8" target="_blank" class="trailer-link">
+                        <span>▶</span> شاهد التريلر
+                    </a>
                 </div>
             </div>
 
             <!-- Catch Me If You Can -->
             <div class="card">
-                <div class="poster">POSTER</div>
+                <div class="poster">
+                    <img 
+                        src="https://upload.wikimedia.org/wikipedia/en/4/4d/Catch_Me_If_You_Can_2002_movie.jpg" 
+                        data-backup="https://image.tmdb.org/t/p/w500/ctjEj2xM32OvBmnqDbDb7Yw9nf.jpg"
+                        alt="Catch Me If You Can Poster" 
+                        onload="this.classList.add('loaded')"
+                        onerror="handleImageError(this)">
+                </div>
                 <div class="card-content">
                     <h2>Catch Me If You Can</h2>
                     <div class="year">2002</div>
@@ -225,13 +328,22 @@
                         قصة حقيقية عن شاب عبقري يتقن التزوير وينتحل شخصيات متعددة،
                         بينما يطارده عميل FBI بلا كلل.
                     </p>
-                    <a href="#" class="trailer-link">شاهد التريلر على YouTube</a>
+                    <a href="https://www.youtube.com/watch?v=s-7pyIxz8Qg" target="_blank" class="trailer-link">
+                        <span>▶</span> شاهد التريلر
+                    </a>
                 </div>
             </div>
 
             <!-- Insidious -->
             <div class="card">
-                <div class="poster">POSTER</div>
+                <div class="poster">
+                    <img 
+                        src="https://upload.wikimedia.org/wikipedia/en/2/2d/Insidious_poster.jpg" 
+                        data-backup="https://image.tmdb.org/t/p/w500/zi4T36eAmgH5y3Jd5W4tB43T7gX.jpg"
+                        alt="Insidious Poster" 
+                        onload="this.classList.add('loaded')"
+                        onerror="handleImageError(this)">
+                </div>
                 <div class="card-content">
                     <h2>Insidious</h2>
                     <div class="year">2010</div>
@@ -239,13 +351,23 @@
                         عائلة تواجه قوى شريرة مرعبة بعد دخول ابنهم في غيبوبة،
                         ليُكشف عالم مظلم خلف الواقع.
                     </p>
-                    <a href="#" class="trailer-link">شاهد التريلر على YouTube</a>
+                    <a href="https://www.youtube.com/watch?v=zuZnRUcoWos" target="_blank" class="trailer-link">
+                        <span>▶</span> شاهد التريلر
+                    </a>
                 </div>
             </div>
 
             <!-- Sinister -->
             <div class="card">
-                <div class="poster">POSTER</div>
+                <div class="poster">
+                    <!-- Keeping the Amazon link that worked for you -->
+                    <img 
+                        src="https://m.media-amazon.com/images/M/MV5BMjI5MTg1Njg0Ml5BMl5BanBnXkFtZTcwNzg2Mjc4Nw@@._V1_.jpg" 
+                        data-backup="https://image.tmdb.org/t/p/w500/8j5tVMSfU9Q3oQJ7Wk9fTj4lK.jpg"
+                        alt="Sinister Poster" 
+                        onload="this.classList.add('loaded')"
+                        onerror="handleImageError(this)">
+                </div>
                 <div class="card-content">
                     <h2>Sinister</h2>
                     <div class="year">2012</div>
@@ -253,26 +375,77 @@
                         كاتب جرائم حقيقية يكتشف تسجيلات مرعبة تقوده
                         إلى سلسلة جرائم غامضة وكيان شرير.
                     </p>
-                    <a href="#" class="trailer-link">شاهد التريلر على YouTube</a>
+                    <a href="https://www.youtube.com/watch?v=_kbQAJR9YWQ" target="_blank" class="trailer-link">
+                        <span>▶</span> شاهد التريلر
+                    </a>
                 </div>
             </div>
 
+        </div> <!-- End of Movies Gallery -->
+
+
+        <!-- SERIES SECTION -->
+        <div class="section-header">
+            <h2>المسلسلات (Series)</h2>
+        </div>
+
+        <div class="gallery">
+
             <!-- Dexter -->
             <div class="card">
-                <div class="poster">POSTER</div>
+                <div class="poster">
+                    <img 
+                        src="https://image.tmdb.org/t/p/w500/58H6CTAz9r2SA89Qq3p3L4G7jZ.jpg" 
+                        data-backup="https://upload.wikimedia.org/wikipedia/en/b/b3/Dexter_Season_1_DVD.jpg"
+                        alt="Dexter Poster" 
+                        onload="this.classList.add('loaded')"
+                        onerror="handleImageError(this)">
+                </div>
                 <div class="card-content">
                     <h2>Dexter</h2>
-                    <div class="year">2006 • مسلسل</div>
+                    <div class="year">2006 • 8 Seasons</div>
                     <p class="synopsis">
                         محلل دم يعمل مع الشرطة نهاراً، وقاتل متسلسل ليلاً،
                         يستهدف فقط المجرمين الذين أفلتوا من العدالة.
                     </p>
-                    <a href="#" class="trailer-link">شاهد التريلر على YouTube</a>
+                    <a href="https://www.youtube.com/watch?v=1UJz0O2NjOo" target="_blank" class="trailer-link">
+                        <span>▶</span> شاهد التريلر
+                    </a>
                 </div>
             </div>
 
-        </div>
+        </div> <!-- End of Series Gallery -->
+
     </div>
+
+    <script>
+        // ==========================================
+        //  Smart Image Fallback System
+        //  نظام ذكي للتعامل مع الصور التالفة
+        // ==========================================
+        function handleImageError(img) {
+            // Check if we already tried the backup
+            if (img.getAttribute('data-tried-backup') === 'true') {
+                // If backup also failed, load a placeholder
+                img.src = 'https://via.placeholder.com/300x450/1a1d23/4da3ff?text=Poster+Not+Found';
+                img.classList.add('loaded'); // Show the placeholder
+                return;
+            }
+
+            // Mark that we are trying the backup now
+            img.setAttribute('data-tried-backup', 'true');
+            
+            // Switch to the backup URL defined in the HTML
+            const backupUrl = img.getAttribute('data-backup');
+            if (backupUrl) {
+                console.log('Primary image failed, switching to backup for:', img.alt);
+                img.src = backupUrl;
+            } else {
+                // No backup defined? Go straight to placeholder
+                img.src = 'https://via.placeholder.com/300x450/1a1d23/4da3ff?text=Image+Error';
+            }
+        }
+    </script>
 
 </body>
 </html>
